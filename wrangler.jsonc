@@ -6,6 +6,7 @@
 	"compatibility_flags": [
 		"nodejs_compat"
 	],
+	"account_id": "57aa14dc6cb0b9336c2980dce332a7aa",
 	"d1_databases": [
     	{
       		"binding": "DB",
@@ -16,7 +17,7 @@
 	"kv_namespaces": [
     	{
       		"binding": "SESSIONS",
-      		"id": "fe3c15b7843144a8ab3b2a7db60fefc1"
+      		"id": "fe6d590cd5f145148cd732a31a0dd4b7"
     	}
   	],
 	"observability": {
@@ -26,7 +27,7 @@
 	"env": {
     	"production": {
      		 "vars": {
-        		"TURNSTILE_SITE_KEY": "live_site_key_here"
+        		"TURNSTILE_SITE_KEY": "0x4AAAAAAB4_EogpU7TDnk1X"
       		}
     	}
   	},

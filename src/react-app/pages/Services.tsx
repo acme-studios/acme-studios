@@ -1,45 +1,56 @@
-const items = [
+import { useTranslation } from 'react-i18next'
+import CardImage from '../components/CardImage'
+
+export default function Services() {
+  const { t } = useTranslation('common')
+  
+  const items = [
     {
-      title: 'Design Sprints',
-      desc: 'Rapid prototyping, user testing, and brand systems.',
-      bullets: ['Stakeholder workshop', 'Interactive prototypes', 'Design system starter'],
+      title: t('services.agileMethodology.title'),
+      desc: t('services.agileMethodology.desc'),
+      bullets: [t('services.agileMethodology.bullet1'), t('services.agileMethodology.bullet2'), t('services.agileMethodology.bullet3')],
+      image: '/images/services/agile-methodology.jpg',
     },
     {
-      title: 'Full-stack Apps',
-      desc: 'Hono/React on Workers with D1, KV, and Turnstile.',
-      bullets: ['Auth & sessions', 'D1 relational data', 'Edge caching strategy'],
+      title: t('services.cloudArchitecture.title'),
+      desc: t('services.cloudArchitecture.desc'),
+      bullets: [t('services.cloudArchitecture.bullet1'), t('services.cloudArchitecture.bullet2'), t('services.cloudArchitecture.bullet3')],
+      image: '/images/services/cloud-architecture.jpg',
     },
     {
-      title: 'E-commerce',
-      desc: 'Headless storefronts, secure payments, blazing fast.',
-      bullets: ['Cart & checkout flows', 'Payments integration', 'Product image pipeline'],
+      title: t('services.platformEngineering.title'),
+      desc: t('services.platformEngineering.desc'),
+      bullets: [t('services.platformEngineering.bullet1'), t('services.platformEngineering.bullet2'), t('services.platformEngineering.bullet3')],
+      image: '/images/services/platform-engineering.jpg',
     },
     {
-      title: 'Migrations',
-      desc: 'Lift-and-shift to Workers with better DX & lower latency.',
-      bullets: ['Routing/URL parity', 'Zero-downtime cutover', 'Perf & SEO checks'],
+      title: t('services.devSecOps.title'),
+      desc: t('services.devSecOps.desc'),
+      bullets: [t('services.devSecOps.bullet1'), t('services.devSecOps.bullet2'), t('services.devSecOps.bullet3')],
+      image: '/images/services/devsecops.jpg',
     },
     {
-      title: 'Integrations',
-      desc: 'Resend, Mailgun, Stripe, Notion, and more.',
-      bullets: ['Webhook handlers', 'Background jobs', 'Admin dashboards'],
+      title: t('services.observability.title'),
+      desc: t('services.observability.desc'),
+      bullets: [t('services.observability.bullet1'), t('services.observability.bullet2'), t('services.observability.bullet3')],
+      image: '/images/services/observability.jpg',
     },
     {
-      title: 'Optimization',
-      desc: 'Core Web Vitals improvements & observability.',
-      bullets: ['Code-splitting', 'Image/CDN tuning', 'RUM & tracing'],
+      title: t('services.appModernization.title'),
+      desc: t('services.appModernization.desc'),
+      bullets: [t('services.appModernization.bullet1'), t('services.appModernization.bullet2'), t('services.appModernization.bullet3')],
+      image: '/images/services/application-modernization.jpg',
     },
   ]
   
-  export default function Services() {
-    return (
-      <div className="mx-auto max-w-6xl px-4 py-16">
-        <h1 className="text-3xl font-bold mb-8">Services</h1>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12 md:py-16">
+      <h1 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">{t('services.title')}</h1>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {items.map((x) => (
             <div key={x.title} className="card p-6 hover:translate-y-[-2px] transition">
-              <div className="h-32 w-full bg-[var(--surface-2)] rounded-lg mb-4" />
-              <h3 className="font-semibold">{x.title}</h3>
+              <CardImage src={x.image} alt={x.title} className="h-48" />
+              <h3 className="font-semibold mt-4">{x.title}</h3>
               <p className="text-sm text-[var(--muted)] mt-1">{x.desc}</p>
               <ul className="list-disc ms-5 mt-3 text-sm text-[var(--muted)] space-y-1">
                 {x.bullets.map((b) => <li key={b}>{b}</li>)}
@@ -47,7 +58,7 @@ const items = [
             </div>
           ))}
         </div>
-      </div>
-    )
-  }
+    </div>
+  )
+}
   

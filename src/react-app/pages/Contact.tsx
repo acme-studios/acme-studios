@@ -1,5 +1,6 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Turnstile from '../components/Turnstile'
 
 type FormState = {
@@ -13,6 +14,7 @@ type FormState = {
 const initial: FormState = { firstName: '', lastName: '', email: '', service: '', message: '' }
 
 export default function Contact() {
+  const { t } = useTranslation('common')
   const [data, setData] = React.useState<FormState>(initial)
   const [token, setToken] = React.useState<string | null>(null)
   const [submitting, setSubmitting] = React.useState(false)
@@ -23,9 +25,9 @@ export default function Contact() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
     setErr(null)
-    if (!token) { setErr('Please complete the verification.'); return }
+    if (!token) { setErr(t('auth.completeTurnstile')); return }
     if (!data.firstName || !data.lastName || !data.email || !data.service) {
-      setErr('Please fill all required fields.'); return
+      setErr(t('contact.firstName')); return
     }
     setSubmitting(true)
     try {
@@ -53,61 +55,65 @@ export default function Contact() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16">
-      <h1 className="text-3xl font-bold mb-6">Contact Us</h1>
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:py-12 md:py-16">
+      <h1 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">{t('contact.title')}</h1>
 
       {ok && (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] p-6 mb-6 text-center">
-          <h2 className="text-xl font-semibold">Thanks for reaching out!</h2>
-          <p className="text-[var(--muted)] mt-2">
-            We’ll be in touch shortly. Meanwhile, check out our sample projects.
+        <div className="rounded-2xl border border-green-500/20 bg-green-500/10 p-6 sm:p-8 mb-6 text-center">
+          <div className="text-4xl sm:text-5xl mb-4">✓</div>
+          <h2 className="text-xl sm:text-2xl font-semibold">{t('contact.thankYouTitle')}</h2>
+          <p className="text-[var(--muted)] mt-3 text-base sm:text-lg">
+            {t('contact.thankYouMessage')}
           </p>
-          <div className="mt-4 flex justify-center gap-3">
-            <button className="px-4 py-2 rounded-lg bg-[var(--fg)] text-[var(--bg)] font-medium" onClick={() => nav('/projects')}>
-              View Projects
+          <p className="text-sm text-[var(--muted)] mt-4">
+            We've sent a confirmation email to <strong className="text-[var(--fg)]">{data.email}</strong>
+          </p>
+          <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+            <button className="px-4 py-2 rounded-lg bg-[var(--fg)] text-[var(--bg)] font-medium hover:opacity-90 transition" onClick={() => nav('/projects')}>
+              {t('contact.viewProjects')}
             </button>
-            <button className="px-4 py-2 rounded-lg border border-[var(--border)] hover:bg-[var(--surface-2)]" onClick={() => nav('/services')}>
-              Explore Services
+            <button className="px-4 py-2 rounded-lg border border-[var(--border)] hover:bg-[var(--surface-2)] transition" onClick={() => nav('/services')}>
+              {t('contact.exploreServices')}
             </button>
           </div>
-          <p className="text-xs text-[var(--muted)] mt-3">This message will close automatically.</p>
+          <p className="text-xs text-[var(--muted)] mt-4">{t('contact.autoCloseMessage')}</p>
         </div>
       )}
 
       {!ok && (
-        <form onSubmit={onSubmit} className="card p-6 space-y-4">
-          <div className="grid sm:grid-cols-2 gap-4">
+        <form onSubmit={onSubmit} className="card p-4 sm:p-6 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm mb-1">First name</label>
+              <label className="block text-sm mb-1">{t('contact.firstName')}</label>
               <input className="input" value={data.firstName} onChange={e => setData({ ...data, firstName: e.target.value })} required />
             </div>
             <div>
-              <label className="block text-sm mb-1">Last name</label>
+              <label className="block text-sm mb-1">{t('contact.lastName')}</label>
               <input className="input" value={data.lastName} onChange={e => setData({ ...data, lastName: e.target.value })} required />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm mb-1">Email</label>
+            <label className="block text-sm mb-1">{t('contact.email')}</label>
             <input type="email" className="input" value={data.email} onChange={e => setData({ ...data, email: e.target.value })} required />
           </div>
 
           <div>
-            <label className="block text-sm mb-1">What service are you looking for?</label>
+            <label className="block text-sm mb-1">{t('contact.service')}</label>
             <select className="input" value={data.service} onChange={e => setData({ ...data, service: e.target.value })} required>
-              <option value="" disabled>Select a service…</option>
-              <option>Web Design</option>
-              <option>Web Development</option>
-              <option>API & Integrations</option>
-              <option>Optimization</option>
-              <option>Migrations</option>
-              <option>E-commerce</option>
+              <option value="" disabled>{t('contact.selectService')}</option>
+              <option>{t('services.agileMethodology.title')}</option>
+              <option>{t('services.cloudArchitecture.title')}</option>
+              <option>{t('services.platformEngineering.title')}</option>
+              <option>{t('services.devSecOps.title')}</option>
+              <option>{t('services.observability.title')}</option>
+              <option>{t('services.appModernization.title')}</option>
             </select>
           </div>
 
           <div>
-            <label className="block text-sm mb-1">Message (optional)</label>
-            <textarea className="input min-h-[120px]" value={data.message} onChange={e => setData({ ...data, message: e.target.value })} placeholder="Tell us about your project…" />
+            <label className="block text-sm mb-1">{t('contact.message')}</label>
+            <textarea className="input min-h-[120px]" value={data.message} onChange={e => setData({ ...data, message: e.target.value })} placeholder={t('contact.messagePlaceholder')} />
           </div>
 
           {/* Turnstile */}
@@ -115,11 +121,25 @@ export default function Contact() {
             <Turnstile onToken={setToken} />
           </div>
 
-          {err && <div className="text-sm text-red-400">{err}</div>}
+          {err && (
+            <div className="text-sm text-red-500 font-medium bg-red-500/10 border border-red-500/20 rounded-lg p-3">
+              {err}
+            </div>
+          )}
 
           <div className="pt-2">
-            <button type="submit" className="px-5 py-3 rounded-lg bg-[var(--fg)] text-[var(--bg)] font-medium disabled:opacity-60" disabled={submitting}>
-              {submitting ? 'Sending…' : 'Send message'}
+            <button 
+              type="submit" 
+              className="w-full sm:w-auto px-5 py-3 rounded-lg bg-[var(--fg)] text-[var(--bg)] font-medium disabled:opacity-60 transition flex items-center justify-center gap-2" 
+              disabled={submitting || !token}
+            >
+              {submitting && (
+                <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              )}
+              {submitting ? t('contact.sending') : t('contact.sendButton')}
             </button>
           </div>
         </form>

@@ -12,7 +12,7 @@ export default function LanguageToggle() {
 
   function change(l: string) {
     i18n.changeLanguage(l)
-    document.cookie = `locale=${l}; Max-Age=31536000; path=/`
+    document.cookie = `lng=${l}; Max-Age=31536000; path=/`
   }
 
   return (
@@ -24,6 +24,7 @@ export default function LanguageToggle() {
     >
       <option value="en">EN</option>
       <option value="fr-CA">FR-CA</option>
+      <option value="es">ES</option>
     </select>
   )
 }

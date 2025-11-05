@@ -1,7 +1,9 @@
 import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import CookieBanner from './components/CookieBanner'
 import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
@@ -16,19 +18,25 @@ import FaviconSwitcher from './components/FaviconSwitcher'
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative min-h-dvh flex flex-col bg-[var(--bg)] text-[var(--fg)]">
-      <GlobalBackground />
+    <div className="relative min-h-dvh flex flex-col text-[var(--fg)]" style={{ background: 'var(--bg)' }}>
       <FaviconSwitcher />
-      <div className="relative z-10 flex flex-col min-h-dvh">
+      <div className="relative flex flex-col min-h-dvh">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 relative">
+          <GlobalBackground />
+          <div className="relative z-10">
+            {children}
+          </div>
+        </main>
         <Footer />
+        <CookieBanner />
       </div>
     </div>
   )
 }
 
 function Protected({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation('common')
   const [ok, setOk] = React.useState<null | boolean>(null)
   React.useEffect(() => {
     let on = true
@@ -38,7 +46,7 @@ function Protected({ children }: { children: React.ReactNode }) {
       .catch(() => { if (on) setOk(false) })
     return () => { on = false }
   }, [])
-  if (ok === null) return <div className="px-4 py-16 text-center text-[var(--muted)]">Checking session…</div>
+  if (ok === null) return <div className="px-4 py-16 text-center text-[var(--muted)]">{t('dashboard.checkingSession')}</div>
   if (!ok) return <Navigate to="/signin" replace />
   return <>{children}</>
 }
